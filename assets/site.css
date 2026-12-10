@@ -207,3 +207,17 @@ html[data-lang="th"] .eyebrow{letter-spacing:.02em}
 .rp-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rp-pics img{width:100%;height:auto;border-radius:18px;display:block;border:2px solid var(--ink)}
 @media (max-width:800px){.rp-feature{grid-template-columns:1fr;padding:24px;gap:24px;box-shadow:6px 6px 0 #8D1711}.rp-pics{order:-1;gap:10px}.rp-pics img{border-radius:14px}.rp-pics img:nth-child(n+3){display:none}}
+
+/* Red Panda locations */
+.locs{background:var(--ink);padding:0 32px 64px}
+.locs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.loc-card{display:flex;gap:18px;align-items:flex-start;background:#221D1A;border:2px solid #3A332E;border-radius:22px;padding:22px 24px;color:var(--paper);text-decoration:none}
+.loc-card:hover{border-color:var(--panda);color:var(--paper)}
+.loc-main{background:var(--panda);border-color:var(--panda);color:var(--ink)}
+.loc-main:hover{color:var(--ink);border-color:var(--gold)}
+.loc-num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:20px;background:var(--paper);color:var(--ink)}
+.loc-card b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;margin-top:2px}
+.loc-tag{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.loc-sub{display:block;margin-top:6px;font-size:15px;line-height:1.5;opacity:.85}
+@media (max-width:600px){.locs{padding:0 20px 48px}}
+html{scroll-padding-top:90px}
