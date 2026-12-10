@@ -388,3 +388,7 @@ html{scroll-behavior:smooth}
 
 .sig-logo{background:var(--sig-fg);border-radius:0;padding:0;box-shadow:none;width:198px;height:60px;transition:background-color .6s ease;-webkit-mask:url(../images/logo-red-panda-mask.png) left center/contain no-repeat;mask:url(../images/logo-red-panda-mask.png) left center/contain no-repeat}
 @media (max-width:640px){.sig-logo{width:158px;height:48px}}
+
+.sig-logo{background:none;-webkit-mask:none;mask:none;width:auto;height:auto;margin-left:-6px}
+.sig-logo img{display:block;height:72px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+@media (max-width:640px){.sig-logo img{height:58px}}
