@@ -155,3 +155,17 @@ input,textarea,select{font:16px var(--body);padding:14px 16px;border:2px solid v
 /* Thai: Unbounded has no Thai letters, so Thai headings use Kanit; Thai needs taller lines and no letter-spacing */
 html[data-lang="th"] h1,html[data-lang="th"] h2,html[data-lang="th"] h3,html[data-lang="th"] .t-title,html[data-lang="th"] .strip .wrap{letter-spacing:0;line-height:1.3}
 html[data-lang="th"] .eyebrow{letter-spacing:.02em}
+
+/* events */
+.ev-wrap{max-width:900px}
+.ev-day{border-top:3px solid var(--ink);padding:28px 0 12px}
+.ev-dayname{font-family:var(--display);font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.02em;margin:0 0 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ev-today{display:none;font-family:var(--body);font-size:14px;font-weight:700;background:var(--panda);color:var(--ink);padding:4px 12px;border-radius:999px;letter-spacing:0}
+.ev-day.is-today .ev-today{display:inline-block}
+.ev-day.is-today .ev-dayname > span[lang]{background:linear-gradient(transparent 58%,var(--gold) 58%)}
+.ev{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #DDD4C8}
+.ev:last-child{border-bottom:0}
+.ev-time{margin:4px 0 0;font-weight:700;font-size:18px;color:var(--panda-dark)}
+.ev-tag{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ev-link{display:inline-block;margin-top:8px;font-weight:700}
+@media (max-width:600px){.ev{grid-template-columns:1fr;gap:4px}}
