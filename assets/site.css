@@ -399,3 +399,6 @@ html{scroll-behavior:smooth}
 .sig.on-dark .sig-logo .lg-d{display:none}
 .sig.on-dark .sig-logo .lg-l{display:block}
 @media (max-width:640px){.sig-logo img{height:52px}}
+
+.sig-top{justify-content:flex-end}
+@media (max-width:640px){.sig-top{justify-content:flex-start}}
