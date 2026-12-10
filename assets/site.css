@@ -15,7 +15,8 @@ img{max-width:100%;display:block}
 html[data-lang="en"] [lang="th"]:not(html), html[data-lang="th"] [lang="en"]:not(html){display:none !important}
 
 /* header */
-.site-header{background:var(--ink);color:var(--paper)}
+.site-header{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:50;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.menu-open .nav{max-height:calc(100vh - 80px);overflow-y:auto}
 .site-header .wrap{padding:18px 32px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .logo{color:var(--paper);text-decoration:none;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.02em}
 .logo b{color:var(--panda)}
