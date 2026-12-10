@@ -88,7 +88,7 @@ export default {
         });
 
         // HubSpot is a bonus: a HubSpot problem never cancels a booking that is already on the calendar.
-        try { await saveToHubSpot(env, { name, email, phone, note: details.replace(/\n/g, '<br>') }); }
+        try { await saveToHubSpot(env, { name, email, phone, tag: 'Room booking', note: details.replace(/\n/g, '<br>') }); }
         catch (e) { console.log('HubSpot error', e.message); }
 
         return json({ ok: true, ref, eventId: ev.id });
@@ -99,7 +99,7 @@ export default {
         if (b.website) return json({ ok: true });
         const name = clean(b.name, 120), email = clean(b.email, 200), phone = clean(b.phone, 60), message = clean(b.message, 3000);
         if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'bad_request' }, 400);
-        await saveToHubSpot(env, { name, email, phone, note: `<b>Fusion Center website message</b><br>${esc(message).replace(/\n/g, '<br>')}` });
+        await saveToHubSpot(env, { name, email, phone, tag: 'Website message', note: `<b>Fusion Center website message</b><br>${esc(message).replace(/\n/g, '<br>')}` });
         return json({ ok: true });
       }
 
@@ -177,21 +177,24 @@ async function hs(env, path, body, method = 'POST') {
 
 // Find the contact by email (or create one as a NON-marketing contact), then attach a note.
 // Existing contacts keep their name and marketing status; only an empty phone gets filled.
-async function saveToHubSpot(env, { name, email, phone, note }) {
+async function saveToHubSpot(env, { name, email, phone, tag, note }) {
   if (!env.HUBSPOT_TOKEN) return;
   const found = await hs(env, '/crm/v3/objects/contacts/search', {
     filterGroups: [{ filters: [{ propertyName: 'email', operator: 'EQ', value: email }] }],
-    properties: ['phone'], limit: 1,
+    properties: ['phone', 'red_panda_contact'], limit: 1,
   });
   let contactId;
   if (found.results && found.results.length) {
     contactId = found.results[0].id;
-    if (phone && !found.results[0].properties.phone) {
-      await hs(env, '/crm/v3/objects/contacts/' + contactId, { properties: { phone } }, 'PATCH');
-    }
+    const p = found.results[0].properties;
+    const tags = (p.red_panda_contact || '').split(';').filter(Boolean);
+    const upd = {};
+    if (!tags.includes(tag)) upd.red_panda_contact = tags.concat(tag).join(';');
+    if (phone && !p.phone) upd.phone = phone;
+    if (Object.keys(upd).length) await hs(env, '/crm/v3/objects/contacts/' + contactId, { properties: upd }, 'PATCH');
   } else {
     const [firstname, ...rest] = name.split(' ');
-    const props = { email, firstname, lastname: rest.join(' '), hs_marketable_status: 'false' };
+    const props = { email, firstname, lastname: rest.join(' '), hs_marketable_status: 'false', red_panda_contact: tag };
     if (phone) props.phone = phone;
     contactId = (await hs(env, '/crm/v3/objects/contacts', { properties: props })).id;
   }
