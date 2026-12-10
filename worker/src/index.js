@@ -1,7 +1,7 @@
 // The Fusion Center booking server (Cloudflare Worker)
 //   GET  /availability?room=glass&date=2026-12-11  -> { busy: [{ start: 13, end: 16 }] }  (hours, Chiang Mai time)
 //   POST /book     -> checks the slot, adds it to the room's Google Calendar (guest gets an invite), saves the contact in HubSpot
-//   POST /contact  -> saves a contact-form message in HubSpot
+//   POST /contact  -> saves a contact-form message in HubSpot and emails it to STAFF_EMAIL (Gmail)
 //
 // Secrets (set with `npx wrangler secret put NAME`): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, HUBSPOT_TOKEN
 // Settings (wrangler.toml [vars]): CAL_GLASS, CAL_GAME, CAL_HALL, STAFF_EMAIL, ALLOWED_ORIGINS
@@ -99,7 +99,21 @@ export default {
         if (b.website) return json({ ok: true });
         const name = clean(b.name, 120), email = clean(b.email, 200), phone = clean(b.phone, 60), message = clean(b.message, 3000);
         if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'bad_request' }, 400);
-        await saveToHubSpot(env, { name, email, phone, tag: 'Website message', note: `<b>Fusion Center website message</b><br>${esc(message).replace(/\n/g, '<br>')}` });
+        let saved = false, mailed = false;
+        try { await saveToHubSpot(env, { name, email, phone, tag: 'Website message', note: `<b>Fusion Center website message</b><br>${esc(message).replace(/\n/g, '<br>')}` }); saved = true; }
+        catch (e) { console.log('HubSpot error', e.message); }
+        try {
+          if (env.STAFF_EMAIL) {
+            const token = await googleToken(env);
+            await sendMail(token, {
+              to: env.STAFF_EMAIL, replyTo: `${name.replace(/[<>"\r\n]/g, '')} <${email}>`,
+              subject: `Website message from ${name}`,
+              text: `New message from thefusion.center\n\nName: ${name}\nEmail: ${email}\nPhone/LINE: ${phone || '-'}\n\n${message}\n\n---\nReply to this email to answer ${name} directly. Also saved in HubSpot (tag: Website message).`,
+            });
+            mailed = true;
+          }
+        } catch (e) { console.log('Mail error', e.message); }
+        if (!saved && !mailed) return json({ error: 'server' }, 500);
         return json({ ok: true });
       }
 
@@ -174,6 +188,23 @@ async function hs(env, path, body, method = 'POST') {
   if (!r.ok) throw new Error('HubSpot ' + r.status + ': ' + (j.message || ''));
   return j;
 }
+
+// Send a plain-text email from the connected Gmail account (needs the gmail.send scope).
+async function sendMail(token, { to, replyTo, subject, text }) {
+  const b64 = str => btoa(unescape(encodeURIComponent(str)));
+  const raw = [
+    `To: ${to}`, `Reply-To: ${replyTo}`,
+    `Subject: =?UTF-8?B?${b64(subject)}?=`,
+    'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
+    b64(text).replace(/.{76}/g, '$&\r\n'),
+  ].join('\r\n');
+  const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ raw: b64raw(raw) }),
+  });
+  if (!r.ok) throw new Error('gmail ' + r.status + ' ' + (await r.text()).slice(0, 200));
+}
+function b64raw(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 
 // Find the contact by email (or create one as a NON-marketing contact), then attach a note.
 // Existing contacts keep their name and marketing status; only an empty phone gets filled.
