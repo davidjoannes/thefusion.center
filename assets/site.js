@@ -23,6 +23,20 @@
     if (b) { var next = lang === 'en' ? 'th' : 'en'; save(next); apply(next); }
   });
 
+  // Mobile menu
+  document.addEventListener('click', function (e) {
+    var m = e.target.closest('.menu-btn');
+    if (!m) return;
+    var h = m.closest('.site-header');
+    var open = h.classList.toggle('menu-open');
+    m.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.site-header.menu-open').forEach(function (h) {
+      h.classList.remove('menu-open'); h.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+    });
+  });
+
   // Sweep the yellow highlighter when a highlighted word scrolls into view
   var hls = document.querySelectorAll('.hl');
   if ('IntersectionObserver' in window) {
