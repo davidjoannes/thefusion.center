@@ -21,6 +21,12 @@
     item.querySelector('.sig-sum-t').textContent = parts.join(' · ');
   }
 
+  var drip = document.querySelector('.fullmenu .drips');
+  var prog = sec.querySelector('.sig-prog i');
+  function paint() {
+    if (drip) drip.style.fill = items[cur].getAttribute('data-bg');
+    if (prog) prog.style.width = ((cur + 1) / items.length * 100) + '%';
+  }
   function go(i) {
     i = (i + items.length) % items.length;
     if (i === cur) return;
@@ -36,6 +42,7 @@
     word.classList.remove('in'); void word.offsetWidth;
     word.textContent = it.getAttribute('data-word'); word.classList.add('in');
     cur = i;
+    paint();
     summary(it);
   }
 
@@ -46,14 +53,15 @@
   sec.addEventListener('change', function (e) {
     var item = e.target.closest('.sig-item'); if (item) summary(item);
   });
-  // swipe on the photo area
+  // drag or swipe on the photo and text
   var x0 = null;
-  sec.addEventListener('touchstart', function (e) { if (e.target.closest('.sig-stage, .sig-info')) x0 = e.touches[0].clientX; }, { passive: true });
-  sec.addEventListener('touchend', function (e) {
+  sec.addEventListener('pointerdown', function (e) { if (e.target.closest('.sig-stage, .sig-info')) x0 = e.clientX; });
+  window.addEventListener('pointerup', function (e) {
     if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    var dx = e.clientX - x0; x0 = null;
     if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1));
   });
+  window.addEventListener('pointercancel', function () { x0 = null; });
   sec.addEventListener('keydown', function (e) {
     if (e.target.matches('input')) return;
     if (e.key === 'ArrowRight') go(cur + 1);
@@ -62,5 +70,19 @@
   // keep the summary in the right language when the toggle is used
   new MutationObserver(function () { items.forEach(summary); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
   items.forEach(summary);
+  paint();
   word.classList.add('in');
+})();
+// Full menu filter tabs
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.mtab'));
+  if (!tabs.length) return;
+  var cards = [].slice.call(document.querySelectorAll('.mcard'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var c = t.getAttribute('data-cat');
+      tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+      cards.forEach(function (k) { k.hidden = !(c === 'all' || k.getAttribute('data-cat') === c); });
+    });
+  });
 })();
