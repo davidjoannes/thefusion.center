@@ -1,0 +1,13 @@
+name = "fusion-booking"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Calendar IDs from Google Calendar > Settings > (room calendar) > Integrate calendar > Calendar ID
+CAL_GLASS = "40bddd9514120984c33f272a0cfaa0644f9a77d19fd94362e1e68014da889c66@group.calendar.google.com"
+CAL_GAME  = "a9f648e12c3465f0b33c48bb4a31a1d4ed633db9ea63db68939fddd9685c2b0e@group.calendar.google.com"
+CAL_HALL  = "4fd1eb435bde6b24c31c1af1d80d342b5c142f068835fbe1590707bcd5e7c34b@group.calendar.google.com"
+# Who gets a copy of every booking invite (leave "" for nobody)
+STAFF_EMAIL = "redpanda.cnx@gmail.com"
+# Sites allowed to use this server
+ALLOWED_ORIGINS = "https://thefusion.center,https://www.thefusion.center"

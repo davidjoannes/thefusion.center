@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a space · The Fusion Center, Chiang Mai</title>
+<meta name="description" content="Book the Glass Room, Game Room, or Meeting Hall at the Fusion Center, Chiang Mai.">
+<meta property="og:title" content="Book a space · The Fusion Center">
+<meta property="og:description" content="Book the Glass Room, Game Room, or Meeting Hall at the Fusion Center, Chiang Mai.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Kanit:wght@600;800&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a href="index.html" class="logo">FUSION<b>.</b>CENTER</a>
+<nav class="nav" aria-label="Main">
+<a href="spaces.html"><span lang="en">Spaces</span><span lang="th">ห้องและพื้นที่</span></a>
+<a href="red-panda.html"><span lang="en">Red Panda</span><span lang="th">เรดแพนด้า</span></a>
+<a href="students.html"><span lang="en">Students</span><span lang="th">นักศึกษา</span></a>
+<a href="about.html"><span lang="en">About</span><span lang="th">เกี่ยวกับเรา</span></a>
+<a href="contact.html"><span lang="en">Contact</span><span lang="th">ติดต่อ</span></a>
+<button type="button" class="lang-btn">ไทย</button>
+<a href="book.html" class="btn btn-sm"><span lang="en">Book a space</span><span lang="th">จองห้อง</span></a>
+</nav>
+</div>
+</header>
+<main>
+<section class="section" style="padding-top:48px">
+<div class="wrap">
+<h1 class="h-lg"><span lang="en">Book a space</span><span lang="th">จองห้อง</span></h1>
+<ol class="steps" id="steps">
+<li data-step="1">1 <span lang="en">Room</span><span lang="th">ห้อง</span></li><li data-step="2">2 <span lang="en">Date and time</span><span lang="th">วันและเวลา</span></li><li data-step="3">3 <span lang="en">Details</span><span lang="th">ข้อมูล</span></li><li data-step="4">4 <span lang="en">Done</span><span lang="th">เสร็จ</span></li>
+</ol>
+<div class="book-layout">
+<div class="book-main">
+
+<div data-panel="1">
+<h2 class="book-h" style="margin-top:0"><span lang="en">Which room?</span><span lang="th">เลือกห้อง</span></h2>
+<div class="grid" id="room-list" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px"></div>
+</div>
+
+<div data-panel="2" hidden>
+<h2 class="book-h" style="margin-top:0"><span lang="en">Pick a day</span><span lang="th">เลือกวัน</span></h2>
+<div class="days" id="day-list"></div>
+<p class="note" id="closed-note"></p>
+<h2 class="book-h"><span lang="en">How long?</span><span lang="th">กี่ชั่วโมง?</span></h2>
+<div class="pills" id="dur-list"></div>
+<h2 class="book-h"><span lang="en">Start time</span><span lang="th">เวลาเริ่ม</span></h2>
+<div class="slots" id="slot-list" aria-live="polite"></div>
+<p class="note" id="slot-note"><span lang="en">Pick a day and length to see open times.</span><span lang="th">เลือกวันและระยะเวลาเพื่อดูเวลาที่ว่าง</span></p>
+<div class="row">
+<button type="button" class="btn btn-outline" data-back><span lang="en">Back</span><span lang="th">ย้อนกลับ</span></button>
+<button type="button" class="btn btn-dark" id="to-details" disabled><span lang="en">Continue</span><span lang="th">ต่อไป</span></button>
+</div>
+</div>
+
+<form data-panel="3" id="details-form" hidden>
+<h2 class="book-h" style="margin-top:0"><span lang="en">Your details</span><span lang="th">ข้อมูลของคุณ</span></h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+<label><span lang="en">Full name</span><span lang="th">ชื่อ-นามสกุล</span><input name="name" required autocomplete="name"></label>
+<label><span lang="en">Phone or LINE ID</span><span lang="th">เบอร์โทรหรือไลน์ไอดี</span><input name="phone" required autocomplete="tel"></label>
+<label><span lang="en">Email (for your confirmation)</span><span lang="th">อีเมล (สำหรับรับการยืนยัน)</span><input name="email" type="email" required autocomplete="email"></label>
+<label><span lang="en">Number of people</span><span lang="th">จำนวนคน</span><input name="guests" type="number" min="1" max="60" required></label>
+</div>
+<label style="margin-top:18px"><span lang="en">What is it for? (optional)</span><span lang="th">ใช้ทำอะไร? (ไม่บังคับ)</span><textarea name="notes" rows="3"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="note" style="margin-top:14px"><span lang="en">We use your details only for this booking. See our <a href="privacy.html">privacy policy</a>.</span><span lang="th">เราใช้ข้อมูลของคุณสำหรับการจองนี้เท่านั้น ดู<a href="privacy.html">นโยบายความเป็นส่วนตัว</a></span></p>
+<div id="book-error" class="error" role="alert" hidden></div>
+<div class="row">
+<button type="button" class="btn btn-outline" data-back><span lang="en">Back</span><span lang="th">ย้อนกลับ</span></button>
+<button type="submit" class="btn" id="confirm-btn"><span lang="en">Confirm booking</span><span lang="th">ยืนยันการจอง</span></button>
+</div>
+<p class="note"><span lang="en">Pay at the Red Panda counter when you arrive. Need more time on the day? Ask Red Panda staff before your booking ends.</span><span lang="th">ชำระเงินที่เคาน์เตอร์เรดแพนด้าเมื่อมาถึง ต้องการเวลาเพิ่ม? แจ้งพนักงานก่อนหมดเวลาจอง</span></p>
+</form>
+
+<div data-panel="4" hidden>
+<div class="confirm">
+<p class="eyebrow" id="conf-ref"></p>
+<h2 class="h-lg" style="font-size:36px" id="conf-title"></h2>
+<p class="lead" style="margin:18px 0 0" id="conf-text"></p>
+<div class="row"><button type="button" class="btn btn-outline" id="book-another"><span lang="en">Book another</span><span lang="th">จองอีกห้อง</span></button>
+<a href="index.html" class="btn" style="background:var(--paper)"><span lang="en">Back to home</span><span lang="th">กลับหน้าแรก</span></a></div>
+</div>
+</div>
+
+</div>
+<aside class="summary" aria-label="Booking summary">
+<h2 class="h-md" style="font-size:18px"><span lang="en">Your booking</span><span lang="th">การจองของคุณ</span></h2>
+<div class="line"><span class="muted"><span lang="en">Room</span><span lang="th">ห้อง</span></span><strong id="s-room">—</strong></div>
+<div class="line"><span class="muted"><span lang="en">Date</span><span lang="th">วันที่</span></span><strong id="s-date">—</strong></div>
+<div class="line"><span class="muted"><span lang="en">Time</span><span lang="th">เวลา</span></span><strong id="s-time">—</strong></div>
+<div class="line total"><span style="font-weight:600"><span lang="en">Total</span><span lang="th">รวม</span></span><strong id="s-total">—</strong></div>
+<p class="muted" style="margin:0;font-size:14px"><span lang="en">Includes WiFi and access to Red Panda drinks and desserts. Pay at the counter.</span><span lang="th">รวม WiFi และสั่งเครื่องดื่มและของหวานจากเรดแพนด้าได้ ชำระที่เคาน์เตอร์</span></p>
+</aside>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div style="flex:1 1 320px">
+<div class="logo" style="font-size:24px">FUSION<b>.</b>CENTER</div>
+<p style="margin:14px 0 0"><span lang="en">Huay Kaew Road, Chang Phueak, Mueang Chiang Mai<br>Across from Chiang Mai University</span><span lang="th">ถนนห้วยแก้ว ต.ช้างเผือก อ.เมืองเชียงใหม่<br>ตรงข้ามมหาวิทยาลัยเชียงใหม่</span></p>
+</div>
+<div style="flex:1 1 200px;line-height:1.9">
+<a href="tel:+66924092704">+66 92 409 2704</a><br>
+<a href="mailto:redpanda.cnx@gmail.com">redpanda.cnx@gmail.com</a><br>
+<a href="contact.html"><span lang="en">Contact and directions</span><span lang="th">ติดต่อและแผนที่</span></a>
+</div>
+<div style="flex:1 1 200px;line-height:1.9">
+<a href="spaces.html"><span lang="en">Spaces</span><span lang="th">ห้องและพื้นที่</span></a><br>
+<a href="red-panda.html"><span lang="en">Red Panda</span><span lang="th">เรดแพนด้า</span></a><br>
+<a href="about.html"><span lang="en">About</span><span lang="th">เกี่ยวกับเรา</span></a>
+</div>
+</div>
+<p class="copy">© 2026 Within Reach Global Foundation <span lang="en">and</span><span lang="th">และ</span> Fusion Global Co., Ltd. · <a href="privacy.html" style="color:#9C9286"><span lang="en">Privacy</span><span lang="th">ความเป็นส่วนตัว</span></a></p>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>
