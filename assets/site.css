@@ -196,3 +196,14 @@ html[data-lang="th"] .eyebrow{letter-spacing:.02em}
   .dish-grid .dish p{font-size:13px}
   .dish-row{grid-auto-columns:200px}
 }
+
+/* Red Panda feature on home */
+.rp-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;background:#FFF8EC;border:3px solid var(--ink);border-radius:32px;padding:40px;margin-bottom:22px;text-decoration:none;color:var(--ink);box-shadow:8px 8px 0 #8D1711;transition:transform .2s,box-shadow .2s}
+.rp-feature:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 #8D1711;color:var(--ink)}
+.rp-logo{width:min(320px,100%);height:auto;display:block}
+.rp-award{display:inline-block;margin:22px 0 0;background:var(--gold);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.rp-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.03em;color:#8D1711}
+.rp-text{margin:14px 0 24px;font-size:17px;line-height:1.6;color:var(--muted)}
+.rp-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rp-pics img{width:100%;height:auto;border-radius:18px;display:block;border:2px solid var(--ink)}
+@media (max-width:800px){.rp-feature{grid-template-columns:1fr;padding:24px;gap:24px;box-shadow:6px 6px 0 #8D1711}.rp-pics{order:-1;gap:10px}.rp-pics img{border-radius:14px}.rp-pics img:nth-child(n+3){display:none}}
