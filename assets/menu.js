@@ -29,7 +29,8 @@
     thumbs[cur].classList.remove('on');
     it.classList.add('on'); it.setAttribute('aria-hidden', 'false');
     thumbs[i].classList.add('on');
-    thumbs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    var strip = thumbs[i].parentNode;
+    strip.scrollTo({ left: thumbs[i].offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + thumbs[i].offsetWidth / 2, behavior: 'smooth' });
     sec.style.setProperty('--sig-bg', it.getAttribute('data-bg'));
     sec.style.setProperty('--sig-fg', it.getAttribute('data-fg'));
     word.classList.remove('in'); void word.offsetWidth;
