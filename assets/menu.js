@@ -1,0 +1,65 @@
+// Red Panda signature menu showcase: carousel, color per item, and a "build yours" summary.
+(function () {
+  var sec = document.getElementById('signature');
+  if (!sec) return;
+  var items = [].slice.call(sec.querySelectorAll('.sig-item'));
+  var thumbs = [].slice.call(sec.querySelectorAll('.sig-thumb'));
+  var word = sec.querySelector('.sig-word');
+  var cur = 0;
+  var lang = function () { return document.documentElement.getAttribute('data-lang') === 'th' ? 'th' : 'en'; };
+
+  function summary(item) {
+    var L = lang();
+    var parts = [item.getAttribute('data-name-' + L)];
+    item.querySelectorAll('.sig-group').forEach(function (g) {
+      g.querySelectorAll('input:checked').forEach(function (inp) {
+        var t = inp.getAttribute('data-' + L);
+        if (g.getAttribute('data-group') === 'sweet') t = t + (L === 'th' ? ' หวาน' : ' sweet');
+        parts.push(t);
+      });
+    });
+    item.querySelector('.sig-sum-t').textContent = parts.join(' · ');
+  }
+
+  function go(i) {
+    i = (i + items.length) % items.length;
+    if (i === cur) return;
+    var it = items[i];
+    items[cur].classList.remove('on'); items[cur].setAttribute('aria-hidden', 'true');
+    thumbs[cur].classList.remove('on');
+    it.classList.add('on'); it.setAttribute('aria-hidden', 'false');
+    thumbs[i].classList.add('on');
+    thumbs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    sec.style.setProperty('--sig-bg', it.getAttribute('data-bg'));
+    sec.style.setProperty('--sig-fg', it.getAttribute('data-fg'));
+    word.classList.remove('in'); void word.offsetWidth;
+    word.textContent = it.getAttribute('data-word'); word.classList.add('in');
+    cur = i;
+    summary(it);
+  }
+
+  sec.addEventListener('click', function (e) {
+    var a = e.target.closest('.sig-arrow'); if (a) go(cur + Number(a.getAttribute('data-dir')));
+    var t = e.target.closest('.sig-thumb'); if (t) go(Number(t.getAttribute('data-go')));
+  });
+  sec.addEventListener('change', function (e) {
+    var item = e.target.closest('.sig-item'); if (item) summary(item);
+  });
+  // swipe on the photo area
+  var x0 = null;
+  sec.addEventListener('touchstart', function (e) { if (e.target.closest('.sig-stage, .sig-info')) x0 = e.touches[0].clientX; }, { passive: true });
+  sec.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1));
+  });
+  sec.addEventListener('keydown', function (e) {
+    if (e.target.matches('input')) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  // keep the summary in the right language when the toggle is used
+  new MutationObserver(function () { items.forEach(summary); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  items.forEach(summary);
+  word.classList.add('in');
+})();
