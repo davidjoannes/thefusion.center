@@ -227,3 +227,15 @@ html{scroll-padding-top:90px}
 .stay-promo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}
 .stay-title{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.15}
 @media (max-width:600px){.stay-promo{grid-template-columns:1fr;gap:16px}.stay-promo img{aspect-ratio:16/9}}
+
+/* GrabFood */
+.grab-box{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:20px;background:#00B14F;color:#fff;text-decoration:none;box-shadow:5px 5px 0 var(--ink);border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.grab-box:hover{color:#fff;transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.grab-mark{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:28px}
+.grab-copy{flex:1;min-width:0}
+.grab-copy b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.grab-copy span{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.grab-btn{flex:none;background:#fff;color:#00843B;font-weight:700;padding:10px 16px;border-radius:999px;font-size:15px}
+.btn-grab{background:#00B14F;color:#fff;border-color:#00B14F}
+.btn-grab:hover{background:#00984A;color:#fff}
+@media (max-width:480px){.grab-box{flex-wrap:wrap}.grab-btn{width:100%;text-align:center}}
