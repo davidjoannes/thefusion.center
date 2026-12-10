@@ -231,7 +231,8 @@ html{scroll-padding-top:90px}
 /* GrabFood */
 .grab-box{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 18px;border-radius:20px;background:#00B14F;color:#fff;text-decoration:none;box-shadow:5px 5px 0 var(--ink);border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
 .grab-box:hover{color:#fff;transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-.grab-mark{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:28px}
+.grab-mark{flex:none;width:96px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;padding:8px 10px}
+.grab-mark img{width:100%;height:auto;display:block}
 .grab-copy{flex:1;min-width:0}
 .grab-copy b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.01em}
 .grab-copy span{display:block;font-size:14px;opacity:.92;margin-top:2px}
