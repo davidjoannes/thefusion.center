@@ -26,7 +26,13 @@
   // Mobile menu
   document.addEventListener('click', function (e) {
     var m = e.target.closest('.menu-btn');
-    if (!m) return;
+    if (!m) {
+      // Tap anywhere outside the open menu to close it
+      document.querySelectorAll('.site-header.menu-open').forEach(function (h) {
+        if (!e.target.closest('.nav')) { h.classList.remove('menu-open'); h.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); }
+      });
+      return;
+    }
     var h = m.closest('.site-header');
     var open = h.classList.toggle('menu-open');
     m.setAttribute('aria-expanded', open ? 'true' : 'false');
