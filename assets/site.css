@@ -371,3 +371,9 @@ html,body{overflow-x:clip}
 .sig-logo img{display:block;height:48px;width:auto}
 .counter-logo{display:block;height:64px;width:auto;margin-bottom:22px}
 @media (max-width:640px){.sig-logo img{height:38px}.counter-logo{height:48px}}
+
+.sig-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sig-top .sig-logo{margin-bottom:0}
+.sig-menulink{display:inline-block;border:2px solid var(--sig-fg);color:var(--sig-fg);border-radius:999px;padding:10px 20px;font-weight:800;text-decoration:none;transition:background .15s,color .15s}
+.sig-menulink:hover{background:var(--sig-fg);color:var(--sig-bg)}
+html{scroll-behavior:smooth}
