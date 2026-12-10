@@ -76,6 +76,8 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;line-height:1.05;margi
 .hero .wrap>*,.split>*{flex:1 1 440px;min-width:0}
 .strip{background:var(--panda);padding:22px 32px}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-family:var(--display);font-weight:700;font-size:18px}
+.strip-ev{color:var(--ink);text-decoration:none}
+.strip-ev small{display:block;font-family:var(--body);font-weight:600;font-size:14px;margin-top:2px}
 .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 
