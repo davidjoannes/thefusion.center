@@ -392,3 +392,10 @@ html{scroll-behavior:smooth}
 .sig-logo{background:none;-webkit-mask:none;mask:none;width:auto;height:auto;margin-left:-6px}
 .sig-logo img{display:block;height:72px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
 @media (max-width:640px){.sig-logo img{height:58px}}
+
+.sig-logo{margin-left:0}
+.sig-logo img{height:64px;filter:none}
+.sig-logo .lg-l{display:none}
+.sig.on-dark .sig-logo .lg-d{display:none}
+.sig.on-dark .sig-logo .lg-l{display:block}
+@media (max-width:640px){.sig-logo img{height:52px}}

@@ -25,6 +25,7 @@
   var prog = sec.querySelector('.sig-prog i');
   function paint() {
     if (drip) drip.style.fill = items[cur].getAttribute('data-bg');
+    sec.classList.toggle('on-dark', items[cur].getAttribute('data-fg') !== '#1A1410');
     if (prog) prog.style.width = ((cur + 1) / items.length * 100) + '%';
   }
   function go(i) {
