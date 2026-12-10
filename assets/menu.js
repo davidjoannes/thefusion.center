@@ -77,7 +77,7 @@
 (function () {
   var tabs = [].slice.call(document.querySelectorAll('.mtab'));
   if (!tabs.length) return;
-  var cards = [].slice.call(document.querySelectorAll('.mcard'));
+  var cards = [].slice.call(document.querySelectorAll('.mgrid [data-cat], .mphotos [data-cat]'));
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       var c = t.getAttribute('data-cat');
