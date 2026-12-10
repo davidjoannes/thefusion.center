@@ -240,3 +240,12 @@ html{scroll-padding-top:90px}
 .btn-grab{background:#00B14F;color:#fff;border-color:#00B14F}
 .btn-grab:hover{background:#00984A;color:#fff}
 @media (max-width:480px){.grab-box{flex-wrap:wrap}.grab-btn{width:100%;text-align:center}}
+
+/* Agoda / Booking.com buttons */
+.ota-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:10px 20px;min-height:52px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
+.ota-btn:hover{color:var(--ink);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--panda)}
+.ota-btn img{display:block;width:auto!important;aspect-ratio:auto!important;border-radius:0!important;border:0!important;object-fit:contain}
+.ota-btn img.ota-agoda{height:32px!important}
+.ota-btn img.ota-booking{height:20px!important}
+.ota-btn span{white-space:nowrap}
+.dark .ota-btn{border-color:#fff}
