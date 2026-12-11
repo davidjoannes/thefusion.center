@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage your booking · The Fusion Center, Chiang Mai</title>
+<meta name="description" content="Change or cancel your Fusion Center room booking.">
+<meta property="og:title" content="Manage your booking · The Fusion Center">
+<meta property="og:description" content="Change or cancel your Fusion Center room booking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Fusion Center">
+<meta property="og:url" content="https://thefusion.center/manage">
+<meta property="og:image" content="https://thefusion.center/images/og/book.jpg">
+<meta property="og:image:secure_url" content="https://thefusion.center/images/og/book.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Manage your booking · The Fusion Center, Chiang Mai">
+<meta name="twitter:image" content="https://thefusion.center/images/og/book.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Kanit:wght@600;800&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261211b">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a href="/" class="logo">FUSION<b>.</b>CENTER</a>
+<div class="mob-bar"><button type="button" class="lang-btn">ไทย</button>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button></div>
+<nav class="nav" id="main-nav" aria-label="Main">
+<a href="/spaces"><span lang="en">Spaces</span><span lang="th">ห้องและพื้นที่</span></a>
+<a href="/red-panda"><span lang="en">Red Panda</span><span lang="th">เรดแพนด้า</span></a>
+<a href="/students"><span lang="en">Students</span><span lang="th">นักศึกษา</span></a>
+<a href="/events"><span lang="en">Events</span><span lang="th">กิจกรรม</span></a>
+<a href="/about"><span lang="en">About</span><span lang="th">เกี่ยวกับเรา</span></a>
+<a href="/contact"><span lang="en">Contact</span><span lang="th">ติดต่อ</span></a>
+<button type="button" class="lang-btn">ไทย</button>
+<a href="/book" class="btn btn-sm"><span lang="en">Book a space</span><span lang="th">จองห้อง</span></a>
+</nav>
+</div>
+</header>
+<main>
+<section class="page-hero dark">
+<div class="wrap">
+<p class="eyebrow"><span lang="en">Your booking</span><span lang="th">การจองของคุณ</span></p>
+<h1 class="h-xl"><span lang="en">Manage your <span class="hl">booking</span></span><span lang="th">จัดการ<span class="hl">การจอง</span></span></h1>
+<p class="lead" style="margin:22px 0 0"><span lang="en">Move your booking to another open time, or cancel it.</span><span lang="th">เลื่อนเวลาไปช่วงที่ว่าง หรือยกเลิกการจอง</span></p>
+</div>
+</section>
+<section class="section"><div class="wrap" style="max-width:820px">
+<div id="mg-loading" class="box"><p class="muted" style="margin:0"><span lang="en">Loading your booking…</span><span lang="th">กำลังโหลดการจอง…</span></p></div>
+<div id="mg-error" class="box" hidden><h2 class="h-md" id="mg-err-title"></h2><p class="muted" id="mg-err-text" style="margin:10px 0 0"></p>
+<div class="row"><a href="/book" class="btn"><span lang="en">Book a space</span><span lang="th">จองห้อง</span></a><a href="/contact" class="btn btn-outline"><span lang="en">Contact us</span><span lang="th">ติดต่อเรา</span></a></div></div>
+<div id="mg-main" hidden>
+<div class="box mg-card">
+<p class="eyebrow" id="mg-ref" style="margin:0"></p>
+<h2 class="h-lg" style="font-size:34px;margin-top:8px" id="mg-room"></h2>
+<p class="lead" style="margin:12px 0 0" id="mg-when"></p>
+<p class="muted" id="mg-name" style="margin:6px 0 0"></p>
+</div>
+<p class="note" id="mg-locked" hidden></p>
+<div class="row" id="mg-actions"><button type="button" class="btn" id="mg-change"><span lang="en">Change date or time</span><span lang="th">เปลี่ยนวันหรือเวลา</span></button><button type="button" class="btn btn-outline" id="mg-cancel"><span lang="en">Cancel booking</span><span lang="th">ยกเลิกการจอง</span></button></div>
+<div id="mg-pick" hidden style="margin-top:40px">
+<h3 class="h-md"><span lang="en">Pick a new day</span><span lang="th">เลือกวันใหม่</span></h3>
+<div class="days" id="mg-days" style="margin-top:16px"></div>
+<p class="note"><span lang="en">Closed Sundays.</span><span lang="th">ปิดวันอาทิตย์</span></p>
+<h3 class="h-md" style="margin-top:28px"><span lang="en">Pick a new start time</span><span lang="th">เลือกเวลาเริ่มใหม่</span></h3>
+<p class="muted" id="mg-len" style="margin:6px 0 16px"></p>
+<div class="slots" id="mg-slots"></div>
+<p class="note" id="mg-slot-note"></p>
+<div class="row"><button type="button" class="btn" id="mg-save" disabled><span lang="en">Save new time</span><span lang="th">บันทึกเวลาใหม่</span></button><button type="button" class="btn btn-outline" id="mg-pick-close"><span lang="en">Never mind</span><span lang="th">ไม่เปลี่ยนแล้ว</span></button></div>
+</div>
+<div id="mg-confirm-cancel" class="box" hidden style="margin-top:32px;border-color:var(--panda)">
+<h3 class="h-md"><span lang="en">Cancel this booking?</span><span lang="th">ยกเลิกการจองนี้?</span></h3>
+<p class="muted" style="margin:8px 0 0"><span lang="en">The time will be freed for others. This can’t be undone, but you can always book again.</span><span lang="th">เวลานี้จะว่างให้ผู้อื่นจอง ยกเลิกแล้วย้อนกลับไม่ได้ แต่จองใหม่ได้เสมอ</span></p>
+<div class="row"><button type="button" class="btn" id="mg-cancel-yes" style="background:var(--panda)"><span lang="en">Yes, cancel it</span><span lang="th">ใช่ ยกเลิกเลย</span></button><button type="button" class="btn btn-outline" id="mg-cancel-no"><span lang="en">Keep my booking</span><span lang="th">เก็บการจองไว้</span></button></div>
+</div>
+<p class="note" id="mg-msg" hidden></p>
+</div>
+<p class="note" style="margin-top:48px"><span lang="en">Questions? Call +66 92 409 2704 or email redpanda.cnx@gmail.com.</span><span lang="th">มีคำถาม? โทร +66 92 409 2704 หรืออีเมล redpanda.cnx@gmail.com</span></p>
+</div></section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div style="flex:1 1 320px">
+<div class="logo" style="font-size:24px">FUSION<b>.</b>CENTER</div>
+<p style="margin:14px 0 0"><span lang="en">100/70-71 Huay Kaew Road, Chang Phueak, Mueang Chiang Mai<br>Across from Chiang Mai University</span><span lang="th">100/70-71 ถนนห้วยแก้ว ต.ช้างเผือก อ.เมืองเชียงใหม่<br>ตรงข้ามมหาวิทยาลัยเชียงใหม่</span></p>
+</div>
+<div style="flex:1 1 200px;line-height:1.9">
+<a href="tel:+66924092704">+66 92 409 2704</a><br>
+<a href="mailto:redpanda.cnx@gmail.com">redpanda.cnx@gmail.com</a><br>
+<a href="/contact"><span lang="en">Contact and directions</span><span lang="th">ติดต่อและแผนที่</span></a>
+</div>
+<div style="flex:1 1 200px;line-height:1.9">
+<a href="/spaces"><span lang="en">Spaces</span><span lang="th">ห้องและพื้นที่</span></a><br>
+<a href="/red-panda"><span lang="en">Red Panda</span><span lang="th">เรดแพนด้า</span></a><br>
+<a href="/events"><span lang="en">Weekly events</span><span lang="th">กิจกรรมประจำสัปดาห์</span></a><br>
+<a href="/about"><span lang="en">About</span><span lang="th">เกี่ยวกับเรา</span></a><br>
+<a href="https://cmhop.com" target="_blank" rel="noopener">Chiang Mai House of Prayer</a><br>
+<a href="https://house219.church" target="_blank" rel="noopener">House219</a><br>
+<a href="https://www.instagram.com/uni_college_community" target="_blank" rel="noopener">UNI College Community</a>
+</div>
+</div>
+<p class="copy">© 2026 Within Reach Global Foundation <span lang="en">and</span><span lang="th">และ</span> Fusion Global Co., Ltd. · <a href="/privacy" style="color:#9C9286"><span lang="en">Privacy</span><span lang="th">ความเป็นส่วนตัว</span></a></p>
+</footer>
+<script src="assets/site.js?v=20261211b"></script>
+<script src="assets/config.js?v=20261211b"></script>
+<script src="assets/manage.js?v=20261211b"></script>
+</body>
+</html>

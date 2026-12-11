@@ -1,6 +1,7 @@
 // The Fusion Center booking server (Cloudflare Worker)
 //   GET  /availability?room=glass&date=2026-12-11  -> { busy: [{ start: 13, end: 16 }] }  (hours, Chiang Mai time)
 //   POST /book     -> checks the slot, adds it to the room's Google Calendar (guest gets an invite), saves the contact in HubSpot
+//   GET  /booking?b=TOKEN, POST /cancel, POST /reschedule -> the guest's own booking (private link in the invite)
 //   POST /contact  -> saves a contact-form message in HubSpot and emails it to STAFF_EMAIL (Gmail)
 //
 // Secrets (set with `npx wrangler secret put NAME`): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, HUBSPOT_TOKEN
@@ -32,6 +33,7 @@ export default {
     const url = new URL(req.url);
 
     try {
+      const m = await manageRoutes(req, url, env, json); if (m) return m;
       if (req.method === 'GET' && url.pathname === '/availability') {
         const room = ROOMS[url.searchParams.get('room')];
         const date = url.searchParams.get('date');
@@ -59,6 +61,7 @@ export default {
         if (busy.some(x => start < x.end && start + hours > x.start)) return json({ error: 'taken' }, 409);
 
         const ref = 'FC-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+        const mlink = await manageLink(env, b.room, ref);
         const price = room.price(hours);
         const pad = n => String(n).padStart(2, '0');
         const details = [
@@ -67,7 +70,8 @@ export default {
           `Total: ${price.toLocaleString()}฿, pay at the Red Panda counter`,
           `Name: ${name}`, `Phone/LINE: ${phone}`, `Email: ${email}`, `People: ${guests}`,
           notes ? `Notes: ${notes}` : '',
-          '', 'Need more time on the day? Ask Red Panda staff before your booking ends.',
+          '', 'Manage or cancel: ' + mlink,
+          'Need more time on the day? Ask Red Panda staff before your booking ends.',
           'The Fusion Center · Huay Kaew Road, Chiang Mai · +66 92 409 2704',
         ].filter(Boolean).join('\n');
 
@@ -91,7 +95,7 @@ export default {
         try { await saveToHubSpot(env, { name, email, phone, tag: 'Room booking', note: details.replace(/\n/g, '<br>') }); }
         catch (e) { console.log('HubSpot error', e.message); }
 
-        return json({ ok: true, ref, eventId: ev.id });
+        return json({ ok: true, ref, eventId: ev.id, manage: mlink });
       }
 
       if (req.method === 'POST' && url.pathname === '/contact') {
@@ -233,4 +237,44 @@ async function saveToHubSpot(env, { name, email, phone, tag, note }) {
     properties: { hs_timestamp: new Date().toISOString(), hs_note_body: note },
     associations: [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }] }],
   });
+}
+
+// ---------- guest self-service (cancel / reschedule) ----------
+// Each booking gets a private link: thefusion.center/manage?b=room.REF.signature  (no login, nothing stored)
+const LOCK_HOURS = 2; // no changes within 2 hours of the start
+async function sig(env, msg) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('manage:' + t(env.MANAGE_SECRET || env.GOOGLE_CLIENT_SECRET)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); const b = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg))); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 22); }
+async function manageLink(env, roomKey, ref) { return 'https://thefusion.center/manage?b=' + roomKey + '.' + ref + '.' + (await sig(env, roomKey + '.' + ref)); }
+async function readToken(env, tok) { const [roomKey, ref, s] = String(tok || '').split('.'); if (!ROOMS[roomKey] || !/^FC-[A-Z0-9]{5}$/.test(ref || '') || s !== (await sig(env, roomKey + '.' + ref))) return null; return { roomKey, room: ROOMS[roomKey], ref }; }
+async function findEvent(token, calId, ref) { const j = await gfetch(token, `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events?privateExtendedProperty=${encodeURIComponent('ref=' + ref)}&singleEvents=true&maxResults=5`); return (j.items || []).find(e => e.status !== 'cancelled') || null; }
+function evInfo(ev) { const s = new Date(ev.start.dateTime), e = new Date(ev.end.dateTime); const bk = d => new Date(d.getTime() + 7 * 3600000); return { date: bk(s).toISOString().slice(0, 10), start: bk(s).getUTCHours(), hours: Math.round((e - s) / 3600000), startMs: s.getTime() }; }
+async function manageRoutes(req, url, env, json) {
+  const paths = ['/booking', '/cancel', '/reschedule']; if (!paths.includes(url.pathname)) return null;
+  const b = req.method === 'POST' ? await req.json() : { b: url.searchParams.get('b') };
+  const tk = await readToken(env, b.b); if (!tk) return json({ error: 'not_found' }, 404);
+  const token = await googleToken(env), calId = env[tk.room.cal];
+  const ev = await findEvent(token, calId, tk.ref); if (!ev) return json({ error: 'gone' }, 410);
+  const info = evInfo(ev), locked = info.startMs - Date.now() < LOCK_HOURS * 3600000;
+  const guest = (ev.attendees || []).find(a => a.email !== env.STAFF_EMAIL) || {};
+  const name = guest.displayName || ''; const room = tk.room.name;
+  if (req.method === 'GET' && url.pathname === '/booking') return json({ ref: tk.ref, room: tk.roomKey, roomName: room, roomTh: tk.room.th, date: info.date, start: info.start, hours: info.hours, name, locked, lockHours: LOCK_HOURS, roomHours: tk.room.hours });
+  if (req.method !== 'POST') return json({ error: 'not_found' }, 404);
+  if (locked) return json({ error: 'locked' }, 409);
+  const when = (d, st, h) => `${d} · ${st}:00–${st + h}:00`;
+  const tell = async (subject, text) => { try { if (env.STAFF_EMAIL) await sendMail(token, { to: env.STAFF_EMAIL, replyTo: guest.email || env.STAFF_EMAIL, subject, text }); } catch (e) { console.log('Mail error', e.message); } try { if (guest.email) await saveToHubSpot(env, { name: name || guest.email, email: guest.email, phone: '', tag: 'Room booking', note: text.replace(/\n/g, '<br>') }); } catch (e) { console.log('HubSpot error', e.message); } };
+  if (url.pathname === '/cancel') {
+    await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events/${ev.id}?sendUpdates=all`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+    await tell(`Cancelled: ${tk.ref} ${room} ${info.date}`, `Booking ${tk.ref} was cancelled by the guest on the website.\n\n${room} · ${when(info.date, info.start, info.hours)}\nName: ${name}\nEmail: ${guest.email || '-'}\n\nThe time is free again on the calendar.`);
+    return json({ ok: true });
+  }
+  const start = Number(b.start), date = b.date, hours = tk.room.hours.includes(Number(b.hours)) ? Number(b.hours) : info.hours;
+  if (!validDate(date) || !Number.isInteger(start) || start < OPEN || start + hours > CLOSE) return json({ error: 'bad_request' }, 400);
+  if (new Date(`${date}T${String(start).padStart(2, '0')}:00:00${TZ_OFFSET}`).getTime() - Date.now() < LOCK_HOURS * 3600000) return json({ error: 'taken' }, 409);
+  let busy = await busyHours(token, calId, date);
+  if (date === info.date) busy = busy.flatMap(x => { const out = []; if (x.start < info.start) out.push({ start: x.start, end: Math.min(x.end, info.start) }); if (x.end > info.start + info.hours) out.push({ start: Math.max(x.start, info.start + info.hours), end: x.end }); return out; });
+  if (busy.some(x => start < x.end && start + hours > x.start)) return json({ error: 'taken' }, 409);
+  const pad = n => String(n).padStart(2, '0'); const price = tk.room.price(hours);
+  const desc = String(ev.description || '').split('\n').map(l => l.startsWith(room + ' · ') ? `${room} · ${date} · ${start}:00–${start + hours}:00 (${hours === 8 ? 'full day' : hours + ' hrs'})` : l.startsWith('Total: ') ? `Total: ${price.toLocaleString()}฿, pay at the Red Panda counter` : l).join('\n');
+  await gfetch(token, `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events/${ev.id}?sendUpdates=all`, { method: 'PATCH', body: JSON.stringify({ description: desc, start: { dateTime: `${date}T${pad(start)}:00:00${TZ_OFFSET}`, timeZone: 'Asia/Bangkok' }, end: { dateTime: `${date}T${pad(start + hours)}:00:00${TZ_OFFSET}`, timeZone: 'Asia/Bangkok' }, extendedProperties: { private: { ...((ev.extendedProperties || {}).private || {}), price: String(price) } } }) });
+  await tell(`Changed: ${tk.ref} ${room} → ${date} ${start}:00`, `Booking ${tk.ref} was moved by the guest on the website.\n\nWas: ${room} · ${when(info.date, info.start, info.hours)}\nNow: ${room} · ${when(date, start, hours)}\nName: ${name}\nEmail: ${guest.email || '-'}`);
+  return json({ ok: true, date, start, hours });
 }

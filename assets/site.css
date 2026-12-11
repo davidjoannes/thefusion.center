@@ -402,3 +402,6 @@ html{scroll-behavior:smooth}
 
 .sig-top{justify-content:flex-end}
 @media (max-width:640px){.sig-top{justify-content:flex-start}}
+.mg-card{border-width:3px}
+#mg-main .note{margin-top:18px}
+#mg-msg{font-weight:700;color:var(--ink);background:var(--gold);padding:14px 18px;border-radius:16px}

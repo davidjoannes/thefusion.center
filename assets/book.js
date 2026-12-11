@@ -129,8 +129,8 @@
       $('#conf-title').textContent = L() === 'th' ? 'จองเรียบร้อยแล้ว คุณ' + c.first : 'You are booked, ' + c.first + '.';
       $('#conf-text').textContent = tx(r.name) + ' · ' + fmtDate(st.date) + ' · ' + hh(st.start) + '–' + hh(st.start + st.hours) + ' · ' +
         window.FC_PRICE(r, st.hours).toLocaleString() + '฿. ' +
-        (L() === 'th' ? 'เราส่งคำเชิญในปฏิทินไปที่ ' + c.email + ' แล้ว ชำระเงินที่เคาน์เตอร์เมื่อมาถึง'
-                      : 'A calendar invite is on its way to ' + c.email + '. Pay at the counter when you arrive.');
+        (L() === 'th' ? 'เราส่งคำเชิญในปฏิทินไปที่ ' + c.email + ' แล้ว ชำระเงินที่เคาน์เตอร์เมื่อมาถึง เปลี่ยนหรือยกเลิกได้จากลิงก์ในคำเชิญ'
+                      : 'A calendar invite is on its way to ' + c.email + '. Pay at the counter when you arrive. To change or cancel, use the link in your invite.');
     }
   }
 
@@ -165,6 +165,7 @@
           return;
         }
         st.conf = { ref: x.j.ref, first: body.name.split(' ')[0], email: body.email };
+        var ml = $('#conf-manage'); if (ml && x.j.manage) { ml.href = x.j.manage.replace('https://thefusion.center', ''); ml.hidden = false; }
         st.step = 4; render(); window.scrollTo(0, 0);
       })
       .catch(function () {
