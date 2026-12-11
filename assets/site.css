@@ -418,3 +418,6 @@ html{scroll-behavior:smooth}
 .soc-mini svg{width:20px;height:20px}
 .soc-mini:hover{transform:scale(1.08)}
 @media (max-width:480px){.rp-social-label{width:100%}.soc{flex:1;justify-content:center}}
+.rp-social-dark .rp-social-label{color:#fff}
+.rp-social-dark .soc{border-color:#fff;box-shadow:4px 4px 0 rgba(255,255,255,.35)}
+.rp-social-dark .soc:hover{box-shadow:6px 6px 0 rgba(255,255,255,.5)}
