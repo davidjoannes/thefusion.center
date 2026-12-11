@@ -405,3 +405,16 @@ html{scroll-behavior:smooth}
 .mg-card{border-width:3px}
 #mg-main .note{margin-top:18px}
 #mg-msg{font-weight:700;color:var(--ink);background:var(--gold);padding:14px 18px;border-radius:16px}
+/* Red Panda social links */
+.rp-social{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.rp-social-label{font-weight:700;margin-right:4px}
+.soc{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;border:2px solid var(--ink);color:#fff;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.soc svg{width:24px;height:24px;flex:none}
+.soc:hover{color:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.soc-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.soc-fb{background:#1877F2}
+.sig-links{align-items:center}
+.soc-mini{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sig-fg,#1A1410);color:var(--sig-bg,#F3B23A);transition:transform .15s}
+.soc-mini svg{width:20px;height:20px}
+.soc-mini:hover{transform:scale(1.08)}
+@media (max-width:480px){.rp-social-label{width:100%}.soc{flex:1;justify-content:center}}
