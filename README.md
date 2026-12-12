@@ -1,6 +1,6 @@
 # The Fusion Center website
 
-The site for thefusion.center, with booking for the Glass Room, Game Room, and Meeting Hall.
+The site for thefusion.center, with booking for the Glass Room, Game Room, and Red Panda Café (1st floor). The 4th-floor prayer room / meeting hall is not bookable online.
 
 - **The website** (the `.html` files and `assets/`) is a plain static site for GitHub Pages.
 - **The booking server** (`worker/`) runs free on Cloudflare Workers. It checks each room's Google Calendar, puts new bookings on it, emails the guest a calendar invite, and saves the person as a contact in HubSpot with a note about the booking.
@@ -19,7 +19,7 @@ To block time (a church service, maintenance, a phone booking), just add an even
 ## Setup (one time)
 
 ### 1. Three room calendars (redpanda.cnx@gmail.com)
-In Google Calendar, signed in as redpanda.cnx@gmail.com: **Other calendars → + → Create new calendar**. Make three: `Glass Room`, `Game Room`, `Meeting Hall`. Set each one's time zone to **(GMT+07:00) Bangkok**.
+In Google Calendar, signed in as redpanda.cnx@gmail.com: **Other calendars → + → Create new calendar**. Make three: `Glass Room`, `Game Room`, `Red Panda Café (1st floor)`. Set each one's time zone to **(GMT+07:00) Bangkok**.
 For each, open **Settings → Integrate calendar** and copy the **Calendar ID**. Paste them into `worker/wrangler.toml`.
 
 ### 2. Google sign-in for the server
