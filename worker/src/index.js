@@ -5,7 +5,7 @@
 //   POST /contact  -> saves a contact-form message in HubSpot and emails it to STAFF_EMAIL (Gmail)
 //
 // Secrets (set with `npx wrangler secret put NAME`): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, HUBSPOT_TOKEN
-// Settings (wrangler.toml [vars]): CAL_GLASS, CAL_GAME, CAL_HALL, STAFF_EMAIL, ALLOWED_ORIGINS
+// Settings (wrangler.toml [vars]): CAL_GLASS, CAL_GAME, CAL_CAFE, STAFF_EMAIL, ALLOWED_ORIGINS
 
 const TZ_OFFSET = '+07:00';
 const OPEN = 9, CLOSE = 20, CLOSED_DAYS = [0], DAYS_AHEAD = 30; // keep in sync with assets/config.js
