@@ -13,7 +13,7 @@ const OPEN = 9, CLOSE = 20, CLOSED_DAYS = [0], DAYS_AHEAD = 30; // keep in sync 
 const ROOMS = {
   glass: { name: 'Glass Room', th: 'ห้องกระจก', cal: 'CAL_GLASS', hours: [1, 2, 3, 4, 8], price: h => (h === 8 ? 1200 : h * 175) },
   game: { name: 'Game Room', th: 'ห้องเกม', cal: 'CAL_GAME', hours: [3, 4, 5, 6, 8], price: h => (h === 8 ? 4500 : 1500 + (h - 3) * 500) },
-  hall: { name: 'Meeting Hall', th: 'หอประชุม', cal: 'CAL_HALL', hours: [3, 4, 5, 6, 8], price: h => (h === 8 ? 4500 : 1500 + (h - 3) * 500) },
+  cafe: { name: 'Red Panda Café', th: 'เรดแพนด้าคาเฟ่', cal: 'CAL_HALL', hours: [3, 4, 5, 6, 8], price: h => (h === 8 ? 4500 : 1500 + (h - 3) * 500) },
 };
 
 export default {

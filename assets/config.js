@@ -19,8 +19,13 @@ window.FC_CONFIG = {
       cap: { en: '40–50 people', th: '40–50 คน' },
       desc: { en: 'Third floor. Meetings, trainings, events.', th: 'ชั้น 3 ประชุม อบรม และจัดงาน' },
       from: { en: 'From 1,500฿ / 3 hours', th: 'เริ่มต้น 1,500฿ / 3 ชั่วโมง' },
+      hours: [3, 4, 5, 6, 8], block: 1500, extra: 500, fullDay: 4500 },
+    { id: 'cafe', name: { en: 'Red Panda Café', th: 'เรดแพนด้าคาเฟ่' },
+      cap: { en: 'First floor', th: 'ชั้น 1' },
+      desc: { en: 'The whole first-floor café for gatherings and events.', th: 'คาเฟ่ชั้น 1 ทั้งชั้น สำหรับงานรวมตัวและจัดงาน' },
+      from: { en: 'From 1,500฿ / 3 hours', th: 'เริ่มต้น 1,500฿ / 3 ชั่วโมง' },
       hours: [3, 4, 5, 6, 8], block: 1500, extra: 500, fullDay: 4500 }
-    // Meeting Hall is not bookable online (special occasions only, ask at the Red Panda counter).
+    // The fourth-floor prayer room / meeting hall is not bookable online (special occasions, ask at the front desk).
   ]
 };
 
