@@ -19,12 +19,8 @@ window.FC_CONFIG = {
       cap: { en: '40–50 people', th: '40–50 คน' },
       desc: { en: 'Third floor. Meetings, trainings, events.', th: 'ชั้น 3 ประชุม อบรม และจัดงาน' },
       from: { en: 'From 1,500฿ / 3 hours', th: 'เริ่มต้น 1,500฿ / 3 ชั่วโมง' },
-      hours: [3, 4, 5, 6, 8], block: 1500, extra: 500, fullDay: 4500 },
-    { id: 'hall', name: { en: 'Meeting Hall', th: 'หอประชุม' },
-      cap: { en: '40–50 people', th: '40–50 คน' },
-      desc: { en: 'Fourth floor. Training and worship events.', th: 'ชั้น 4 งานอบรมและนมัสการ' },
-      from: { en: 'From 1,500฿ / 3 hours', th: 'เริ่มต้น 1,500฿ / 3 ชั่วโมง' },
       hours: [3, 4, 5, 6, 8], block: 1500, extra: 500, fullDay: 4500 }
+    // Meeting Hall is not bookable online (special occasions only, ask at the Red Panda counter).
   ]
 };
 
